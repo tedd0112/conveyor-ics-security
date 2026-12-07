@@ -1,0 +1,33 @@
+# Private workspace files and downloaded data
+/.venv/
+/.agents/
+/.codex/
+/AGENTS.md
+/sources/
+/render_review/
+/*.docx
+.env
+.env.*
+
+# Build products, local app state, and captured runs
+**/bin/
+**/obj/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.pcap
+*.pcapng
+*.zip
+*.exe
+*.dll
+*.pdb
+/conveyor-simulator/runs/
+
+# Publish the trained model
+/outputs/*
+!/outputs/ICS Detector Desktop/
+/outputs/ICS Detector Desktop/*
+!/outputs/ICS Detector Desktop/conveyor-detector-candidate-v1/
+!/outputs/Conveyor-ICS-Detector-v1/
+/outputs/Conveyor-ICS-Detector-v1/*
+!/outputs/Conveyor-ICS-Detector-v1/model/

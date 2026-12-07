@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "algorithm": "IsolationForest",
+  "scikit_learn_version": "1.8.0",
+  "window_seconds": 5.0,
+  "features": [
+    "longest_request_gap_s",
+    "longest_reply_gap_s",
+    "median_reply_ms"
+  ],
+  "model_parameters": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "threshold": 0.6620160436108246,
+  "calibration_quantile": 0.99,
+  "fit_window_count": 198,
+  "calibration_window_count": 198,
+  "calibration_alert_count": 1,
+  "monitoring_point": "Conveyor Lab monitor-to-controller link",
+  "fit_run_ids": [
+    "20261206T163228Z-0439d507",
+    "20261206T163228Z-4af2b9a7",
+    "20261206T163228Z-57521291"
+  ],
+  "calibration_run_ids": [
+    "20261206T163228Z-034d5eb3",
+    "20261206T163228Z-a83ab026",
+    "20261206T163228Z-b022936f"
+  ]
+}

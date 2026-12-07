@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10282f">
+  <title>ICS Detector · Live monitoring</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#monitor" aria-label="ICS Detector home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ICS Detector<small>INDUSTRIAL NETWORKS</small></span></a>
+    <nav aria-label="Dashboard">
+      <a href="#monitor" data-view="monitor" aria-current="page"><i class="nav-icon monitor-icon" aria-hidden="true"></i>Live monitor</a>
+      <a href="#reports" data-view="reports"><i class="nav-icon report-icon" aria-hidden="true"></i>Reports<span id="nav-count" class="nav-count" hidden></span></a>
+    </nav>
+    <div class="sidebar-footer"><span class="sidebar-dot" id="sidebar-dot" aria-hidden="true"></span><div><strong id="source-name">Detector</strong><small id="sidebar-state">Connecting</small></div></div>
+  </aside>
+  <main id="content">
+    <header class="topbar"><span class="crumb">Detector<span aria-hidden="true">/</span><strong id="breadcrumb">Live monitor</strong></span><span class="local-clock"><span id="clock"></span><span class="clock-label">Local time</span></span></header>
+    <div class="page">
+      <section id="monitor-view" aria-labelledby="monitor-title">
+        <div class="page-intro">
+          <div><h1 id="monitor-title">Live monitoring</h1><p id="feed-message" aria-live="polite">Connecting to the detector.</p></div>
+          <div class="intro-actions"><span id="feed-badge" class="badge waiting"><i></i>Connecting</span><button type="button" class="primary generate" disabled><span aria-hidden="true">＋</span> Generate report</button></div>
+        </div>
+        <div class="link-bar"><div class="link-description"><span class="link-icon" aria-hidden="true">↔</span><div><strong id="link-label">Modbus TCP</strong><span id="session-label">Waiting for a monitoring session</span></div></div><div class="link-meta"><span>Modbus TCP</span><span id="duration">00:00</span></div></div>
+        <div class="metrics" aria-label="Session metrics">
+          <div class="metric"><span>Transactions</span><strong id="transactions">—</strong><small>Observed this session</small></div>
+          <div class="metric"><span>Reply success</span><strong id="success">—</strong><small id="last-reply">Waiting for a reply</small></div>
+          <div class="metric"><span>Timeouts</span><strong id="timeouts">—</strong><small id="other-errors">Connection and protocol errors: —</small></div>
+          <div class="metric"><span>Active alerts</span><strong id="active-alerts">—</strong><small id="alert-total">0 this session</small></div>
+        </div>
+        <div class="overview">
+          <section class="panel trend" aria-labelledby="trend-title">
+            <div class="panel-head"><div><h2 id="trend-title">Reply latency</h2><p>Average response time by second · last 60 seconds</p></div><span class="legend"><i></i>Reply <i class="timeout-key"></i>Timeout</span></div>
+            <div class="chart-wrap"><canvas id="traffic-chart" role="img" aria-label="Live reply latency chart. The recent transactions table provides individual values."></canvas><div id="chart-hover" class="chart-hover" hidden></div></div>
+            <div class="model-strip"><span><i></i>Isolation Forest</span><span id="model-score">Awaiting first window</span></div>
+          </section>
+          <section class="panel alert-panel" aria-labelledby="alerts-title">
+            <div class="panel-head"><div><h2 id="alerts-title">Alert history</h2><p>Latest detections in this session</p></div><span id="alert-pill" class="count-pill">0</span></div>
+            <div id="alerts" class="alerts"><div class="empty-notice"><span aria-hidden="true">✓</span><strong>No alerts yet</strong><p>Detections will appear here as traffic is monitored.</p></div></div>
+          </section>
+        </div>
+        <section class="panel log" aria-labelledby="log-title">
+          <div class="panel-head"><div><h2 id="log-title">Recent transactions</h2><p>Latest observed Modbus requests and outcomes</p></div><label class="filter"><span>Outcome</span><select id="outcome"><option value="all">All outcomes</option><option value="ok">Successful</option><option value="timeout">Timeout</option><option value="connection_error">Connection error</option><option value="protocol_error">Protocol error</option></select></label></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Time</th><th scope="col">Transaction</th><th scope="col">Unit</th><th scope="col">Function</th><th scope="col">Reply latency</th><th scope="col">Outcome</th></tr></thead><tbody id="traffic"></tbody></table></div>
+        </section>
+      </section>
+      <section id="reports-view" aria-labelledby="reports-title" hidden>
+        <div class="page-intro"><div><h1 id="reports-title">Reports</h1><p>Saved snapshots of session traffic and detector alerts.</p></div><button type="button" class="primary generate" disabled><span aria-hidden="true">＋</span> Generate report</button></div>
+        <section class="panel log" aria-labelledby="saved-title">
+          <div class="panel-head"><div><h2 id="saved-title">Saved reports</h2><p>Download an HTML summary or the transaction data included in each report.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Created</th><th scope="col">Observed link</th><th scope="col">Period</th><th scope="col">Transactions</th><th scope="col">Alerts</th><th scope="col">Downloads</th></tr></thead><tbody id="reports"></tbody></table></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>ICS Detector</span><span id="bundle-label"></span></footer>
+    </div>
+    <div id="notice" class="notice" role="status" hidden></div>
+  </main>
+</body>
+</html>

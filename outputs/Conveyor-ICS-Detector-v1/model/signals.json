@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "forest_sha256": {
+    "model.joblib": "02e32c30a3fd794daaa7fe4ff1b61c5562ab66b72108f5d62b39899ab6d5091b",
+    "model.json": "27649f6179057af2e48f70376b45f9a7c4829a8a8bbe5d63de59fc49147b8a88"
+  },
+  "calibration_run_ids": [
+    "20261206T163228Z-034d5eb3",
+    "20261206T163228Z-a83ab026",
+    "20261206T163228Z-b022936f"
+  ],
+  "healthy_reply_count": 981,
+  "latency_quantile": 0.995,
+  "latency_threshold_ms": 38.348,
+  "slow_pair_gap_ms": 2500,
+  "timeout_lookback_ms": 10000,
+  "timeout_observation_ms": 700,
+  "new_episode_gap_ms": 5000,
+  "forest_confirmation_windows": 2,
+  "outage_after_ms": 3000,
+  "prior_latency_threshold_ms": 36.304,
+  "healthy_reply_pair_count": 5421,
+  "slow_pair_development_run_ids": [
+    "20261206T163228Z-034d5eb3",
+    "20261206T163228Z-1cab1585",
+    "20261206T163228Z-69c46dfd",
+    "20261206T163228Z-a83ab026",
+    "20261206T163228Z-b022936f",
+    "20261206T163228Z-e504f7fa",
+    "20261206T175840Z-15d8671e",
+    "20261206T175840Z-4e1c8a8c",
+    "20261206T175840Z-581564bb",
+    "20261206T175840Z-9181d2d5",
+    "20261206T175840Z-d5704946",
+    "20261206T180631Z-0bdf3e64",
+    "20261206T180631Z-29387b4d",
+    "20261206T180631Z-5d1aa261",
+    "20261206T180631Z-7652772d",
+    "20261206T180631Z-7af1dcf3",
+    "20261206T180631Z-aced5132",
+    "20261206T181648Z-33ac199e",
+    "20261206T181648Z-7df4b93c",
+    "20261206T181648Z-7f0a1591",
+    "20261206T181648Z-8552ee91",
+    "20261206T181648Z-b8b10014",
+    "20261206T181648Z-d85c9f67"
+  ],
+  "latency_threshold_policy": "Keep the previous cutoff or raise it to the largest minimum latency in an eligible healthy reply pair, whichever is higher."
+}

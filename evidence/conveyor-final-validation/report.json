@@ -1,0 +1,133 @@
+{
+  "detector_sha256": {
+    "model.joblib": "02e32c30a3fd794daaa7fe4ff1b61c5562ab66b72108f5d62b39899ab6d5091b",
+    "model.json": "27649f6179057af2e48f70376b45f9a7c4829a8a8bbe5d63de59fc49147b8a88",
+    "signals.json": "3b67bfb514ca49b3509c7f473f51def9a9167785af331e0378838a0b22045d62"
+  },
+  "healthy_test": {
+    "recordings": 8,
+    "duration_ms": 1680203,
+    "combined_false_episodes": 0,
+    "forest_false_episodes": 0
+  },
+  "by_anomaly_type": {
+    "monitoring_interruption": {
+      "documented": 4,
+      "combined_detected": 4,
+      "forest_detected": 2
+    },
+    "slow_replies": {
+      "documented": 3,
+      "combined_detected": 3,
+      "forest_detected": 0
+    },
+    "intermittent_timeouts": {
+      "documented": 3,
+      "combined_detected": 3,
+      "forest_detected": 0
+    }
+  },
+  "event_results": [
+    {
+      "type": "monitoring_interruption",
+      "run_id": "20261206T185343Z-5c0aac5b",
+      "combined_channel": "no_reply",
+      "combined_delay_s": 2.764,
+      "forest_channel": "isolation_forest",
+      "forest_delay_s": 6.181
+    },
+    {
+      "type": "monitoring_interruption",
+      "run_id": "20261206T185343Z-7f85c0ea",
+      "combined_channel": "no_reply",
+      "combined_delay_s": 2.4,
+      "forest_channel": "isolation_forest",
+      "forest_delay_s": 7.785
+    },
+    {
+      "type": "monitoring_interruption",
+      "run_id": "20261206T185343Z-9d8cd6e8",
+      "combined_channel": "no_reply",
+      "combined_delay_s": 2.419,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "monitoring_interruption",
+      "run_id": "20261206T185343Z-7d2d9c7b",
+      "combined_channel": "no_reply",
+      "combined_delay_s": 2.066,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "slow_replies",
+      "run_id": "20261206T185343Z-5711ecbd",
+      "combined_channel": "sustained_slow_replies",
+      "combined_delay_s": 2.142,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "slow_replies",
+      "run_id": "20261206T185343Z-df67ea41",
+      "combined_channel": "sustained_slow_replies",
+      "combined_delay_s": 1.533,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "slow_replies",
+      "run_id": "20261206T185343Z-1bd86b7a",
+      "combined_channel": "sustained_slow_replies",
+      "combined_delay_s": 1.446,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "intermittent_timeouts",
+      "run_id": "20261206T185343Z-a932eefb",
+      "combined_channel": "repeated_timeouts",
+      "combined_delay_s": 7.953,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "intermittent_timeouts",
+      "run_id": "20261206T185343Z-c481abbb",
+      "combined_channel": "repeated_timeouts",
+      "combined_delay_s": 7.936,
+      "forest_channel": null,
+      "forest_delay_s": null
+    },
+    {
+      "type": "intermittent_timeouts",
+      "run_id": "20261206T185343Z-68c29922",
+      "combined_channel": "repeated_timeouts",
+      "combined_delay_s": 8.23,
+      "forest_channel": null,
+      "forest_delay_s": null
+    }
+  ],
+  "test_run_ids": [
+    "20261206T185343Z-079cae3e",
+    "20261206T185343Z-15504c43",
+    "20261206T185343Z-1bd86b7a",
+    "20261206T185343Z-21ac960b",
+    "20261206T185343Z-5711ecbd",
+    "20261206T185343Z-5c0aac5b",
+    "20261206T185343Z-68c29922",
+    "20261206T185343Z-7817e37c",
+    "20261206T185343Z-7d2d9c7b",
+    "20261206T185343Z-7e38cb42",
+    "20261206T185343Z-7f85c0ea",
+    "20261206T185343Z-9d8cd6e8",
+    "20261206T185343Z-a932eefb",
+    "20261206T185343Z-b5c78f76",
+    "20261206T185343Z-c481abbb",
+    "20261206T185343Z-c8836e4b",
+    "20261206T185343Z-df67ea41",
+    "20261206T185343Z-f8664883"
+  ],
+  "method": "A fault is detected when an alert episode begins during the event. Evidence observations at most five seconds apart belong to one episode. Timeout completion is estimated from the monitor's configured 700 ms deadline. No-reply evidence remains active until the next successful reply or the capture ends."
+}

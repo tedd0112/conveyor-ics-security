@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10282f">
+  <title>Conveyor Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#conveyor"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Conveyor Lab<small>INDUSTRIAL NETWORKS</small></span></a>
+    <nav aria-label="Simulator">
+      <a href="#conveyor" data-view="conveyor" aria-current="page"><i class="nav-icon monitor-icon" aria-hidden="true"></i>Conveyor</a>
+      <a href="#traffic" data-view="traffic"><i class="nav-icon report-icon" aria-hidden="true"></i>Traffic log</a>
+    </nav>
+    <div class="sidebar-footer"><span class="sidebar-dot" id="sidebar-dot" aria-hidden="true"></span><div><strong>Conveyor Lab</strong><small id="sidebar-state">Connecting</small></div></div>
+  </aside>
+  <main id="content">
+    <header class="topbar"><span class="crumb">Simulator<span aria-hidden="true">/</span><strong id="breadcrumb">Conveyor</strong></span><span class="local-clock"><span id="clock"></span><span class="clock-label">Local time</span></span></header>
+    <div class="page">
+    <section id="conveyor-view" aria-labelledby="page-title">
+    <div class="page-heading">
+      <div><h1 id="page-title">Conveyor simulator</h1><p>Run the box sorting line and observe its Modbus traffic.</p></div>
+      <div class="intro-actions"><span id="plant-status" class="plant-badge">Idle</span><button id="run" class="primary" type="button" disabled>Start run</button></div>
+    </div>
+    <div class="link-bar"><div class="link-description"><span class="link-icon" aria-hidden="true">↔</span><div><strong>Controller link</strong><span class="connection"><span class="dot" aria-hidden="true"></span><span id="endpoint">Connecting</span></span></div></div><div class="link-meta"><span>Run time</span><strong id="elapsed">00:00</strong></div></div>
+    <div class="layout">
+      <section class="schematic" aria-labelledby="plant-title">
+        <div class="schematic-header">
+          <div>
+            <h2 id="plant-title">Conveyor</h2>
+            <p id="sensor">Height sensor clear</p>
+          </div>
+        </div>
+        <div class="canvas-wrap"><canvas id="conveyor" width="960" height="330" role="img"
+                aria-label="Conveyor diagram with an infeed, height sensor, and separate short and tall box lanes"></canvas>
+        </div>
+        <div class="lane-counters">
+          <div><span class="lane-dot short"></span>Short boxes <strong id="short-count">0</strong></div>
+          <div><span class="lane-dot tall"></span>Tall boxes <strong id="tall-count">0</strong></div>
+        </div>
+      </section>
+      <section class="card controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Run controls</h2>
+        <label for="rate">Arrival rate</label>
+        <select id="rate">
+          <option value="12">12 boxes/min</option>
+          <option value="20" selected>20 boxes/min</option>
+          <option value="30">30 boxes/min</option>
+        </select>
+        <label for="healthy-timing">Healthy reply timing</label>
+        <select id="healthy-timing" disabled>
+          <option value="local">Direct local replies</option>
+          <option value="variable">Replies with small timing variation</option>
+        </select>
+        <button id="pause" type="button" disabled>Pause monitoring</button>
+        <div class="monitor-status">
+          <div class="status-row"><span>Monitoring</span><strong id="monitoring">Idle</strong></div>
+        </div>
+        <p id="alert" class="alert" role="status" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+    </div>
+    <section class="card scenario" aria-labelledby="scenario-title">
+      <div>
+        <h2 id="scenario-title">Network scenarios</h2>
+        <p id="scenario-status" role="status">Start a run to apply a timed network fault.</p>
+      </div>
+      <div class="scenario-controls">
+        <label for="fault-mode">Scenario mode
+          <select id="fault-mode">
+            <option value="manual">Manual faults</option>
+            <option value="random">Random network faults</option>
+          </select>
+        </label>
+        <label for="fault-kind">Fault
+          <select id="fault-kind">
+            <option value="slow_replies">Slow replies</option>
+            <option value="variable_latency">Unstable reply latency</option>
+            <option value="intermittent_timeouts">Intermittent timeouts</option>
+            <option value="reply_outage">Reply blackout</option>
+            <option value="connection_drops">Connection drops</option>
+            <option value="controller_busy">PLC busy replies</option>
+            <option value="polling_gap">Polling interruption</option>
+            <option value="fast_polling">Rapid polling</option>
+          </select>
+        </label>
+        <label for="fault-duration">Duration
+          <select id="fault-duration">
+            <option value="10">10 seconds</option>
+            <option value="20" selected>20 seconds</option>
+            <option value="30">30 seconds</option>
+          </select>
+        </label>
+        <button id="apply-fault" type="button" disabled>Apply fault</button>
+      </div>
+    </section>
+    </section>
+    <section id="traffic-view" aria-labelledby="traffic-heading" hidden>
+    <div class="page-heading"><div><h1 id="traffic-heading">Traffic log</h1><p>Live Modbus transactions and CSV files from the last saved run.</p></div></div>
+    <section class="card traffic" aria-labelledby="traffic-title">
+      <div class="section-header">
+        <div><h2 id="traffic-title">Modbus traffic</h2><p id="traffic-count">0 transactions this run</p></div>
+        <div id="downloads" class="downloads" hidden>
+          <a id="traffic-file">Traffic CSV</a>
+          <a id="events-file">Event CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Elapsed</th><th scope="col">Transaction</th><th scope="col">Function</th><th scope="col">Reply time</th><th scope="col">Result</th></tr></thead>
+          <tbody id="traffic-rows"></tbody>
+        </table>
+      </div>
+      <p id="saved-note" class="saved-note" role="status" hidden></p>
+    </section>
+    </section>
+    <footer class="page-footer">Conveyor Lab</footer>
+    </div>
+  </main>
+</body>
+</html>

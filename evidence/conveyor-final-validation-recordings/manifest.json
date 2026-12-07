@@ -1,0 +1,284 @@
+[
+  {
+    "case": "fault-test/pause-12s",
+    "run_id": "20261206T185343Z-5c0aac5b",
+    "healthy_timing": "variable",
+    "initial_rate": 30,
+    "rate_changes": [
+      [
+        19,
+        12
+      ]
+    ],
+    "planned_faults": [
+      [
+        38.8,
+        "monitoring_interruption",
+        12
+      ]
+    ],
+    "traffic_rows": 83,
+    "capture_ms": 95028
+  },
+  {
+    "case": "fault-test/pause-22s",
+    "run_id": "20261206T185343Z-7f85c0ea",
+    "healthy_timing": "local",
+    "initial_rate": 12,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        47.2,
+        "monitoring_interruption",
+        22
+      ]
+    ],
+    "traffic_rows": 78,
+    "capture_ms": 100030
+  },
+  {
+    "case": "fault-test/pause-3.5s",
+    "run_id": "20261206T185343Z-9d8cd6e8",
+    "healthy_timing": "local",
+    "initial_rate": 30,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        37.1,
+        "monitoring_interruption",
+        3.5
+      ]
+    ],
+    "traffic_rows": 86,
+    "capture_ms": 90031
+  },
+  {
+    "case": "fault-test/pause-6s",
+    "run_id": "20261206T185343Z-7d2d9c7b",
+    "healthy_timing": "variable",
+    "initial_rate": 20,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        41.5,
+        "monitoring_interruption",
+        6
+      ]
+    ],
+    "traffic_rows": 83,
+    "capture_ms": 90028
+  },
+  {
+    "case": "fault-test/slow-10s",
+    "run_id": "20261206T185343Z-5711ecbd",
+    "healthy_timing": "variable",
+    "initial_rate": 20,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        33.5,
+        "slow_replies",
+        10
+      ]
+    ],
+    "traffic_rows": 89,
+    "capture_ms": 90032
+  },
+  {
+    "case": "fault-test/slow-20s",
+    "run_id": "20261206T185343Z-df67ea41",
+    "healthy_timing": "local",
+    "initial_rate": 30,
+    "rate_changes": [
+      [
+        18,
+        12
+      ]
+    ],
+    "planned_faults": [
+      [
+        40.2,
+        "slow_replies",
+        20
+      ]
+    ],
+    "traffic_rows": 99,
+    "capture_ms": 100049
+  },
+  {
+    "case": "fault-test/slow-30s",
+    "run_id": "20261206T185343Z-1bd86b7a",
+    "healthy_timing": "variable",
+    "initial_rate": 12,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        44.3,
+        "slow_replies",
+        30
+      ]
+    ],
+    "traffic_rows": 104,
+    "capture_ms": 105036
+  },
+  {
+    "case": "fault-test/timeouts-10s",
+    "run_id": "20261206T185343Z-a932eefb",
+    "healthy_timing": "variable",
+    "initial_rate": 30,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        36.3,
+        "intermittent_timeouts",
+        10
+      ]
+    ],
+    "traffic_rows": 89,
+    "capture_ms": 90029
+  },
+  {
+    "case": "fault-test/timeouts-20s",
+    "run_id": "20261206T185343Z-c481abbb",
+    "healthy_timing": "local",
+    "initial_rate": 20,
+    "rate_changes": [],
+    "planned_faults": [
+      [
+        41.4,
+        "intermittent_timeouts",
+        20
+      ]
+    ],
+    "traffic_rows": 99,
+    "capture_ms": 100029
+  },
+  {
+    "case": "fault-test/timeouts-30s",
+    "run_id": "20261206T185343Z-68c29922",
+    "healthy_timing": "variable",
+    "initial_rate": 12,
+    "rate_changes": [
+      [
+        22,
+        30
+      ]
+    ],
+    "planned_faults": [
+      [
+        45.1,
+        "intermittent_timeouts",
+        30
+      ]
+    ],
+    "traffic_rows": 104,
+    "capture_ms": 105032
+  },
+  {
+    "case": "healthy-test/local-changing",
+    "run_id": "20261206T185343Z-7e38cb42",
+    "healthy_timing": "local",
+    "initial_rate": 20,
+    "rate_changes": [
+      [
+        49,
+        30
+      ],
+      [
+        149,
+        12
+      ]
+    ],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210027
+  },
+  {
+    "case": "healthy-test/local-high",
+    "run_id": "20261206T185343Z-7817e37c",
+    "healthy_timing": "local",
+    "initial_rate": 30,
+    "rate_changes": [],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210029
+  },
+  {
+    "case": "healthy-test/local-low",
+    "run_id": "20261206T185343Z-21ac960b",
+    "healthy_timing": "local",
+    "initial_rate": 12,
+    "rate_changes": [],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210030
+  },
+  {
+    "case": "healthy-test/variable-down-up",
+    "run_id": "20261206T185343Z-b5c78f76",
+    "healthy_timing": "variable",
+    "initial_rate": 30,
+    "rate_changes": [
+      [
+        71,
+        12
+      ],
+      [
+        137,
+        30
+      ]
+    ],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210019
+  },
+  {
+    "case": "healthy-test/variable-high",
+    "run_id": "20261206T185343Z-f8664883",
+    "healthy_timing": "variable",
+    "initial_rate": 30,
+    "rate_changes": [],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210023
+  },
+  {
+    "case": "healthy-test/variable-low",
+    "run_id": "20261206T185343Z-079cae3e",
+    "healthy_timing": "variable",
+    "initial_rate": 12,
+    "rate_changes": [],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210027
+  },
+  {
+    "case": "healthy-test/variable-mid",
+    "run_id": "20261206T185343Z-c8836e4b",
+    "healthy_timing": "variable",
+    "initial_rate": 20,
+    "rate_changes": [],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210029
+  },
+  {
+    "case": "healthy-test/variable-up-down",
+    "run_id": "20261206T185343Z-15504c43",
+    "healthy_timing": "variable",
+    "initial_rate": 12,
+    "rate_changes": [
+      [
+        61,
+        30
+      ],
+      [
+        142,
+        20
+      ]
+    ],
+    "planned_faults": [],
+    "traffic_rows": 208,
+    "capture_ms": 210019
+  }
+]

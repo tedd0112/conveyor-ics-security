@@ -1,0 +1,3 @@
+run_id,event_type,start_utc,end_utc,start_elapsed_ms,end_elapsed_ms,rate_boxes_per_minute,healthy_timing
+20261206T185343Z-9d8cd6e8,run,2026-12-06T18:53:43.538+00:00,2026-12-06T18:55:13.569+00:00,0,90031,30,local
+20261206T185343Z-9d8cd6e8,monitoring_interruption,2026-12-06T18:54:20.646+00:00,2026-12-06T18:54:24.186+00:00,37108,40648,,

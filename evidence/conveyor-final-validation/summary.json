@@ -1,0 +1,126 @@
+{
+  "scope": "Previously frozen detector scored separate fresh loopback recordings from the same simulated monitor link. Simulator instances ran concurrently on one laptop.",
+  "fresh_recordings": 18,
+  "healthy_recordings": 8,
+  "healthy_seconds": 1680.203,
+  "healthy_false_alert_episodes": 0,
+  "observed_false_alert_episodes_per_hour": 0.0,
+  "healthy_false_episodes_by_recording": {
+    "healthy-test/local-changing": 0,
+    "healthy-test/local-high": 0,
+    "healthy-test/local-low": 0,
+    "healthy-test/variable-down-up": 0,
+    "healthy-test/variable-high": 0,
+    "healthy-test/variable-low": 0,
+    "healthy-test/variable-mid": 0,
+    "healthy-test/variable-up-down": 0
+  },
+  "fault_events": 10,
+  "faults_detected": 10,
+  "missed_faults": [],
+  "by_fault_type": {
+    "monitoring_interruption": {
+      "detected": 4,
+      "documented": 4,
+      "minimum_delay_s": 2.066,
+      "maximum_delay_s": 2.764,
+      "median_delay_s": 2.4095
+    },
+    "slow_replies": {
+      "detected": 3,
+      "documented": 3,
+      "minimum_delay_s": 1.446,
+      "maximum_delay_s": 2.142,
+      "median_delay_s": 1.533
+    },
+    "intermittent_timeouts": {
+      "detected": 3,
+      "documented": 3,
+      "minimum_delay_s": 7.936,
+      "maximum_delay_s": 8.23,
+      "median_delay_s": 7.953
+    }
+  },
+  "events": [
+    {
+      "case": "fault-test/pause-12s",
+      "run_id": "20261206T185343Z-5c0aac5b",
+      "type": "monitoring_interruption",
+      "duration_s": 11.99,
+      "delay_s": 2.764,
+      "channel": "no_reply"
+    },
+    {
+      "case": "fault-test/pause-22s",
+      "run_id": "20261206T185343Z-7f85c0ea",
+      "type": "monitoring_interruption",
+      "duration_s": 22.012,
+      "delay_s": 2.4,
+      "channel": "no_reply"
+    },
+    {
+      "case": "fault-test/pause-3.5s",
+      "run_id": "20261206T185343Z-9d8cd6e8",
+      "type": "monitoring_interruption",
+      "duration_s": 3.54,
+      "delay_s": 2.419,
+      "channel": "no_reply"
+    },
+    {
+      "case": "fault-test/pause-6s",
+      "run_id": "20261206T185343Z-7d2d9c7b",
+      "type": "monitoring_interruption",
+      "duration_s": 6.016,
+      "delay_s": 2.066,
+      "channel": "no_reply"
+    },
+    {
+      "case": "fault-test/slow-10s",
+      "run_id": "20261206T185343Z-5711ecbd",
+      "type": "slow_replies",
+      "duration_s": 10.0,
+      "delay_s": 2.142,
+      "channel": "sustained_slow_replies"
+    },
+    {
+      "case": "fault-test/slow-20s",
+      "run_id": "20261206T185343Z-df67ea41",
+      "type": "slow_replies",
+      "duration_s": 20.0,
+      "delay_s": 1.533,
+      "channel": "sustained_slow_replies"
+    },
+    {
+      "case": "fault-test/slow-30s",
+      "run_id": "20261206T185343Z-1bd86b7a",
+      "type": "slow_replies",
+      "duration_s": 30.0,
+      "delay_s": 1.446,
+      "channel": "sustained_slow_replies"
+    },
+    {
+      "case": "fault-test/timeouts-10s",
+      "run_id": "20261206T185343Z-a932eefb",
+      "type": "intermittent_timeouts",
+      "duration_s": 10.0,
+      "delay_s": 7.953,
+      "channel": "repeated_timeouts"
+    },
+    {
+      "case": "fault-test/timeouts-20s",
+      "run_id": "20261206T185343Z-c481abbb",
+      "type": "intermittent_timeouts",
+      "duration_s": 20.0,
+      "delay_s": 7.936,
+      "channel": "repeated_timeouts"
+    },
+    {
+      "case": "fault-test/timeouts-30s",
+      "run_id": "20261206T185343Z-68c29922",
+      "type": "intermittent_timeouts",
+      "duration_s": 30.0,
+      "delay_s": 8.23,
+      "channel": "repeated_timeouts"
+    }
+  ]
+}

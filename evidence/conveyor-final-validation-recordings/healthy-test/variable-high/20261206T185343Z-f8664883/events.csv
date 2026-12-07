@@ -1,0 +1,2 @@
+run_id,event_type,start_utc,end_utc,start_elapsed_ms,end_elapsed_ms,rate_boxes_per_minute,healthy_timing
+20261206T185343Z-f8664883,run,2026-12-06T18:53:43.529+00:00,2026-12-06T18:57:13.552+00:00,0,210023,30,variable
