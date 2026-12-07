@@ -2,6 +2,10 @@
 
 A Windows prototype for monitoring industrial Modbus TCP traffic. Conveyor Lab simulates a box-sorting line. The separate ICS Detector monitors the lab's live transaction feed, raises alerts, and exports HTML reports and traffic CSVs.
 
+## Run the Windows release
+
+Download the Windows ZIP from [GitHub Releases](https://github.com/tedd0112/conveyor-ics-security/releases/latest), extract the whole archive to a short path such as your Downloads folder, and open **Start Both Apps.cmd**. Deeply nested folders can exceed the Windows path limit when the detector loads its Python libraries. On the first launch, allow up to three minutes for the detector to load its model. The apps are unsigned, so Windows SmartScreen may show an unrecognized-app prompt. Verify the ZIP against the SHA-256 checksum on the release page before opening either app. See [Microsoft's guidance on SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation).
+
 ## Run from source
 
 On Windows, install Python 3.13, then run these commands from the repository folder:

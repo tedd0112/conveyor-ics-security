@@ -52,6 +52,7 @@ internal sealed record DesktopOptions(int Port, string Source, bool UseExisting,
 
 internal sealed class DashboardWindow : Form
 {
+    private static readonly TimeSpan StartupTimeout = TimeSpan.FromMinutes(3);
     private readonly DesktopOptions options;
     private readonly Uri dashboard;
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
@@ -165,15 +166,30 @@ internal sealed class DashboardWindow : Form
         ownedBackend.BeginErrorReadLine();
 
         var wait = Stopwatch.StartNew();
-        while (wait.Elapsed < TimeSpan.FromSeconds(18) && !ownedBackend.HasExited)
+        bool reportedSlowStartup = false;
+        while (wait.Elapsed < StartupTimeout && !ownedBackend.HasExited)
         {
             if (await ReadSourceAsync(token) == options.Source)
                 return;
+            if (!reportedSlowStartup && wait.Elapsed >= TimeSpan.FromSeconds(15))
+            {
+                status.Text = "Still opening the live detector…\n\nThe first launch can take a few minutes while the model loads.";
+                reportedSlowStartup = true;
+            }
             await Task.Delay(250, token);
         }
+
+        bool exited = ownedBackend.HasExited;
+        if (exited)
+            await ownedBackend.WaitForExitAsync(token);
+
         string details;
         lock (startupLog) details = string.Join(Environment.NewLine, startupLog);
-        throw new InvalidOperationException("The local detector could not start." +
+        StopOwnedBackend();
+        string problem = exited
+            ? $"The local detector stopped during startup (exit code {ownedBackend.ExitCode})."
+            : "The local detector did not become ready after three minutes. Close this window and try again.";
+        throw new InvalidOperationException(problem +
             (details.Length > 0 ? $"{Environment.NewLine}{Environment.NewLine}{details}" : ""));
     }
 
@@ -206,14 +222,19 @@ internal sealed class DashboardWindow : Form
         }
     }
 
+    private void StopOwnedBackend()
+    {
+        try { ownedBackend?.StandardInput.Close(); }
+        catch (InvalidOperationException) { }
+        catch (IOException) { }
+    }
+
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         base.OnFormClosing(e);
         if (e.Cancel) return;
         closing.Cancel();
-        try { ownedBackend?.StandardInput.Close(); }
-        catch (InvalidOperationException) { }
-        catch (IOException) { }
+        StopOwnedBackend();
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
